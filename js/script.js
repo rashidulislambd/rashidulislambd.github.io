@@ -28,7 +28,7 @@ if ("IntersectionObserver" in window) {
 
   const spy = new IntersectionObserver((entries) => entries.forEach((en) => {
     if (!en.isIntersecting) return;
-    const id = en.target.id === "techlab" ? "brands" : en.target.id;
+    const id = { techlab: "brands", tech: "videos", process: "why", reviews: "pricing" }[en.target.id] || en.target.id;
     $$("a", menu).forEach((a) => a.hash === "#" + id
       ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
   }), { rootMargin: "-45% 0px -50% 0px" });
@@ -70,7 +70,8 @@ form.addEventListener("submit", (e) => {
   fields.forEach((f) => f.setCustomValidity(f.value.trim() ? "" : "Please fill in this field."));
   if (!form.reportValidity()) return;
   const [name, message] = fields.map((f) => f.value.trim());
-  messageText = `${message}\n\nFrom: ${name}`;
+  const service = $("#service").value;
+  messageText = (service ? `Service: ${service}\n\n` : "") + `${message}\n\nFrom: ${name}`;
   const mail = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Website message from " + name)}` +
     `&body=${encodeURIComponent(messageText.replace(/\r?\n/g, "\r\n"))}`;
   const retry = $("#mail-retry");

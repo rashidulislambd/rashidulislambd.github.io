@@ -33,3 +33,8 @@ Everything in a published site is public, so only add files you want people to s
 ## Notes
 - No YouTube link: add one only when you have a channel.
 - Fonts (Inter, Space Grotesk) are included under the SIL Open Font License; see `assets/fonts/`.
+
+## Business sections (Services, Pricing, Why Me, Process, Reviews)
+- **Quote buttons** are normal `mailto:` links that prefill the subject and message. No payment system or backend is used.
+- **Services and pricing text:** edit the cards in `index.html`. When you decide on prices, replace "Contact for Pricing" in the Pricing cards.
+- **Client reviews:** the section shows a "coming soon" box. Follow the comment in `index.html` to add real reviews, only with the client's permission.
