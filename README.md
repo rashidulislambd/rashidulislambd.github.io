@@ -9,7 +9,7 @@ Double-click `index.html`, or run `python -m http.server` in this folder and ope
 Three AI videos (Rashed Creations) and two tutorials (Rashed TechLab). Each is one `<li class="project">` in `index.html`.
 
 - **Title, description, link:** edit the card's `<h3>`, `<p class="summary">` and `href`. Also update the title in its `aria-label`s and image `alt`.
-- **Thumbnail:** current images are branded covers, not video frames. To use a real frame, save a 16:9 WebP (1280 × 720) in `assets/images/thumbnails/` and update the card's `src` and `alt`.
+- **Thumbnail:** AI Video 01 uses a frame you supplied; the other cards use branded covers, not video frames. To use a real frame, save a 16:9 WebP (1280 × 720) in `assets/images/thumbnails/` and update the card's `src` and `alt`.
 - **New card:** copy an existing `<li>` and change the details above.
 
 ## Other content
