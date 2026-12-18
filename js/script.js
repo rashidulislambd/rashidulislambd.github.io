@@ -88,4 +88,11 @@ $("#copy-message").addEventListener("click", async (e) => {
   }
 });
 
+/* Make sure every section shows even if it is never scrolled into view
+   (for example in a full-page capture): load lazy images and reveal content after page load. */
+window.addEventListener("load", () => {
+  $$('img[loading="lazy"]').forEach((img) => { img.loading = "eager"; });
+  setTimeout(() => $$(".reveal").forEach((el) => el.classList.add("visible")), 1500);
+});
+
 $("#year").textContent = new Date().getFullYear();
